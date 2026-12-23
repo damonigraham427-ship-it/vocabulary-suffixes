@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suffixes</title>
+<link rel="stylesheet" href="style.css">
+<script src="pamphlet.js" defer></script>
+<script src="exam-takes.js" defer></script>
+<script src="test-block.js" defer></script>
+<script src="leaderboard.js" defer></script><script src="zero-attempts.js" defer></script>
+</head>
+<body>
+<h1>Suffixes</h1>
+<p><a href="https://damonigraham427-ship-it.github.io/vocabulary-environment/">Back to Vocabulary Environment</a></p>
+<nav class="page-bar" id="page-bar" role="tablist" aria-label="Page selection">
+<button class="page-tab" data-page="environment" role="tab" aria-selected="true"><span class="page-tab-label">Suffixes</span><span class="move-btn" data-move="-1" role="button" tabindex="0" aria-label="Move section left" title="Move left">&#9664;</span><span class="move-btn" data-move="1" role="button" tabindex="0" aria-label="Move section right" title="Move right">&#9654;</span></button>
+  
+  
+  
+  <button class="page-tab" data-page="leaderboard" role="tab" aria-selected="false"><span class="page-tab-label">Leaderboard</span><span class="move-btn" data-move="-1" role="button" tabindex="0" aria-label="Move Leaderboard left" title="Move left">&#9664;</span><span class="move-btn" data-move="1" role="button" tabindex="0" aria-label="Move Leaderboard right" title="Move right">&#9654;</span></button><button class="page-tab" data-page="zero-attempts" role="tab" aria-selected="false"><span class="page-tab-label">0 Attempts</span><span class="move-btn" data-move="-1" role="button" tabindex="0" aria-label="Move 0 Attempts left" title="Move left">&#9664;</span><span class="move-btn" data-move="1" role="button" tabindex="0" aria-label="Move 0 Attempts right" title="Move right">&#9654;</span></button>
+</nav>
+<p><button class="reset-order" id="reset-order" type="button">Reset order</button></p>
+
+<main id="pamphlet">
+<section class="pamphlet-page active" data-page="environment" id="page-environment" role="tabpanel" aria-label="Vocabulary">
+  <div class="environment" data-environment="vocabulary">
+<h2>Suffixes</h2>
+<details class="emt-tab" id="baseline-reference">
+<summary><span class="plus" aria-hidden="true">+</span> Baseline</summary>
+<label for="baseline-search">Find a term or definition</label>
+<input id="baseline-search" type="search" placeholder="Search all entries" style="display:block;box-sizing:border-box;width:100%;margin:.25rem 0 .7rem;padding:.5rem">
+<p id="baseline-count" aria-live="polite">12 entries</p>
+<details class="emt-step baseline-group" id="baseline-group-1"><summary><span class="plus" aria-hidden="true">+</span> Suffixes (12)</summary><table class="baseline-table" aria-label="Suffixes"><thead><tr><th scope="col">Worksheet entry</th><th scope="col">Medical or EMS meaning</th></tr></thead><tbody>
+<tr><th scope="row">-emia</th><td>A condition of the blood or the presence or level of a substance in the blood.</td></tr>
+<tr><th scope="row">-itis</th><td>Inflammation of the named structure; it does not by itself mean infection.</td></tr>
+<tr><th scope="row">-lysis</th><td>Breakdown, dissolution, destruction, or separation; for example, thrombolysis is clot breakdown.</td></tr>
+<tr><th scope="row">-megaly</th><td>Abnormal enlargement of the named structure.</td></tr>
+<tr><th scope="row">-ostomy</th><td>Surgical creation of an opening into an organ or body structure.</td></tr>
+<tr><th scope="row">-phagia</th><td>Eating or swallowing.</td></tr>
+<tr><th scope="row">-phasia</th><td>Speech or language function.</td></tr>
+<tr><th scope="row">-plegia</th><td>Paralysis, or loss of voluntary movement.</td></tr>
+<tr><th scope="row">-pnea</th><td>Breathing.</td></tr>
+<tr><th scope="row">-rrhagia</th><td>Excessive or profuse flow, commonly bleeding.</td></tr>
+<tr><th scope="row">-uria</th><td>A urine-related condition, such as a substance in urine or a change in urine output.</td></tr>
+<tr><th scope="row">-cyte</th><td>Cell; an erythrocyte is a red blood cell.</td></tr>
+</tbody></table></details>
+</details>
+<script>
+(function () {
+  var search = document.getElementById('baseline-search');
+  var groups = document.querySelectorAll('#baseline-reference .baseline-group');
+  var count = document.getElementById('baseline-count');
+  var expandedBeforeSearch = null;
+  search.addEventListener('input', function () {
+    var query = search.value.trim().toLowerCase();
+    var total = 0;
+    if (query && !expandedBeforeSearch) {
+      expandedBeforeSearch = Array.from(groups, function (group) { return group.open; });
+    }
+    groups.forEach(function (group, i) {
+      var matches = 0;
+      group.querySelectorAll('tbody tr').forEach(function (row) {
+        var visible = row.textContent.toLowerCase().includes(query);
+        row.hidden = !visible;
+        if (visible) matches++;
+      });
+      group.hidden = !matches;
+      if (query) group.open = !!matches;
+      else if (expandedBeforeSearch) group.open = expandedBeforeSearch[i];
+      total += matches;
+    });
+    if (!query) expandedBeforeSearch = null;
+    count.textContent = total + (total === 1 ? ' entry' : ' entries');
+  });
+})();
+</script>
+
+
+  </div>
+</section>
+
+
+
+
+<section class="pamphlet-page" data-page="leaderboard" id="page-leaderboard" role="tabpanel" aria-label="Leaderboard">
+  <h2>Leaderboard</h2>
+  <p class="empty-note">Top 50 tests by times taken. Only tests taken at least once are shown. The list refreshes every time this page is shown.</p>
+  <p id="leaderboard-status" class="leaderboard-status" aria-live="polite">Loading leaderboard&hellip;</p>
+  <ol id="leaderboard-list" class="leaderboard-list"></ol>
+</section><section class="pamphlet-page" data-page="zero-attempts" id="page-zero-attempts" role="tabpanel" aria-label="0 Attempts"><h2>0 Attempts</h2><p class="empty-note">Every exam never attempted. The list refreshes every time this page is shown.</p><p id="zero-attempts-status" class="leaderboard-status" aria-live="polite">Loading 0 Attempts&hellip;</p><ol id="zero-attempts-list" class="leaderboard-list"></ol></section>
+</main>
+</body>
+</html>
