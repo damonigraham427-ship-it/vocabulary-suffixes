@@ -84,3 +84,8 @@ details.emt-step summary { cursor: pointer; font-weight: 600; }
 #suffix-practice textarea { box-sizing:border-box; display:block; width:100%; min-height:5rem; font:inherit; }
 #suffix-practice [hidden] { display:none; }
 #suffix-practice .suffix-check { margin-top:.45rem; }
+.markbtn { width: 52px; min-width: 52px; border: 2px solid; border-radius: 8px; background: #fff; font-size: 1.25rem; font-weight: 800; cursor: pointer; padding: 0; }
+.markbtn.g { color: #15803d; border-color: #15803d; }
+.markbtn.r { color: #b91c1c; border-color: #b91c1c; }
+.markbtn.g.on { background: #15803d; color: #fff; }
+.markbtn.r.on { background: #b91c1c; color: #fff; }
