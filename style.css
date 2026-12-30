@@ -1,16 +1,16 @@
 /* In-Person Skills Environment — same visual style as the exams site. */
 body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 44rem; padding: 0 1rem; line-height: 1.5; background: #f1f5f9; color: #0f172a; }
-h1 { font-size: 1.6rem; margin: 0.5rem 0 1rem; }
-h2 { font-size: 1.35rem; margin: 0.5rem 0 0.75rem; }
-h3 { font-size: 1.15rem; margin: 0.5rem 0; }
+h1 { font-size: 1.15rem; margin: 0.5rem 0 1rem; }
+h2 { font-size: 1rem; margin: 0.5rem 0 0.75rem; }
+h3 { font-size: 0.9rem; margin: 0.5rem 0; }
 a { color: #2563eb; }
 .intro { color: #475569; }
 .empty-note { color: #475569; }
-.pamphlet-page { background: #fff; border-radius: 12px; border-top: 6px solid #2563eb; box-shadow: 0 1px 4px rgba(15,23,42,.15); padding: 1rem 1.1rem; margin: 0.9rem 0; display: none; }
+.pamphlet-page { background: #fff; border-radius: 12px; border-top: 6px solid #2563eb; box-shadow: 0 1px 4px rgba(15,23,42,.15); padding: 0.7rem 0.8rem; margin: 0.9rem 0; display: none; }
 .pamphlet-page.active { display: block; }
 .environment { border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.75rem 1rem; background: #f8fafc; }
-.page-bar { display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.6rem; background: #fff; border-radius: 12px; box-shadow: 0 1px 4px rgba(15,23,42,.15); scrollbar-width: thin; }
-.page-tab { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; background: #e2e8f0; color: #0f172a; border: 2px solid #cbd5e1; border-radius: 999px; padding: 0.45rem 0.7rem; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+.page-bar { display: flex; flex-wrap: wrap; gap: 0.35rem; overflow-x: visible; padding: 0.4rem; background: #fff; border-radius: 12px; box-shadow: 0 1px 4px rgba(15,23,42,.15); scrollbar-width: thin; }
+.page-tab { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; background: #e2e8f0; color: #0f172a; border: 1.5px solid #cbd5e1; border-radius: 999px; padding: 0.25rem 0.55rem; font-size: 0.6rem; font-weight: 600; cursor: pointer; }
 .page-tab:hover { background: #f8fafc; }
 .page-tab[aria-selected="true"] { background: #2563eb; border-color: #2563eb; color: #fff; }
 .page-tab-label { pointer-events: none; }
@@ -20,7 +20,7 @@ a { color: #2563eb; }
 .reset-order { background: #fff; border: 2px solid #111827; color: #0f172a; border-radius: 8px; padding: 0.45rem 1rem; font-weight: 600; cursor: pointer; }
 .reset-order:hover { background: #f8fafc; }
 .inner-page-bar { display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.25rem 0 0.75rem; }
-.inner-page-tab { white-space: nowrap; background: #e2e8f0; border: 2px solid #cbd5e1; border-radius: 999px; padding: 0.4rem 0.8rem; font-weight: 600; cursor: pointer; }
+.inner-page-tab { white-space: nowrap; background: #e2e8f0; border: 1.5px solid #cbd5e1; border-radius: 999px; padding: 0.25rem 0.55rem; font-size: 0.6rem; font-weight: 600; cursor: pointer; }
 .inner-page-tab.active { background: #2563eb; border-color: #2563eb; color: #fff; }
 .inner-page { display: none; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.75rem 1rem; }
 .inner-page.active { display: block; }
